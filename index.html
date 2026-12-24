@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Us · Ending 2026</title>
+    <meta name="theme-color" content="#171117" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Soft drifting pearl & blush bokeh dots -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Screen 1: Interactive Couple Start Screen -->
+    <main id="intro-screen" class="screen screen--active" aria-label="Surprise prompt">
+      <div class="intro-content">
+        <p id="intro-eyebrow" class="eyebrow">for my love · ending 2026</p>
+        <h1 id="intro-question" class="question">Before 2026 ends, I made something for us.</h1>
+        <p id="intro-subline" class="subline" aria-live="polite">Ready to see my favorite memories of you?</p>
+
+        <div id="button-stage" class="button-stage">
+          <button id="yes-btn" type="button" class="btn btn--yes">Yes, show me</button>
+          <button id="no-btn" type="button" class="btn btn--no" aria-label="No">No</button>
+        </div>
+
+        <p id="attempt-hint" class="attempt-hint" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <!-- Screen 2: Private Date Passcode Gate -->
+    <section id="lock-screen" class="screen" aria-label="Private passcode gate" aria-hidden="true">
+      <div class="lock-card">
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="3" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            <path d="M12 15.2c-.8-.9-2.2-.5-2.2.6 0 1 .9 1.6 2.2 2.4 1.3-.8 2.2-1.4 2.2-2.4 0-1.1-1.4-1.5-2.2-.6Z" />
+          </svg>
+        </div>
+
+        <p id="lock-eyebrow" class="eyebrow">just between us</p>
+        <h2 id="lock-title" class="lock-title">Unlock our little secret</h2>
+
+        <form id="lock-form" class="lock-form" autocomplete="off">
+          <div id="pin-row" class="pin-row" aria-label="6-digit secret date">
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 1" data-pin="0" />
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 2" data-pin="1" />
+            <span class="pin-sep" aria-hidden="true">·</span>
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 3" data-pin="2" />
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 4" data-pin="3" />
+            <span class="pin-sep" aria-hidden="true">·</span>
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 5" data-pin="4" />
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Digit 6" data-pin="5" />
+          </div>
+
+          <p id="lock-format" class="lock-format">DD · MM · YY</p>
+          <p id="lock-hint" class="lock-hint">Hint: date of you accepted my love and you said yes</p>
+          <p id="lock-feedback" class="lock-feedback" aria-live="polite"></p>
+
+          <div class="lock-actions">
+            <button id="unlock-btn" type="submit" class="btn btn--yes btn--compact">Unlock</button>
+            <button id="lock-back-btn" type="button" class="btn btn--ghost btn--compact">Back</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Screen 3: 14-Chapter Couple Memory Story -->
+    <section id="story-screen" class="screen" aria-label="Our 2026 memory story" aria-hidden="true">
+      <div id="progress-rail" class="progress-rail" role="tablist" aria-label="Memory chapters"></div>
+
+      <div id="story-stage" class="story-stage">
+        <div class="memory-aura" aria-hidden="true"></div>
+
+        <div id="media-frame" class="media-frame">
+          <img id="memory-photo" class="memory-photo" alt="2026 memory" draggable="false" />
+          <canvas id="dot-canvas" class="dot-canvas" aria-label="Dotted memory portrait"></canvas>
+        </div>
+
+        <div class="story-meta">
+          <p id="story-label" class="story-label">01 / 14 · your eyes</p>
+          <p id="story-caption" class="story-caption"></p>
+        </div>
+      </div>
+
+      <nav class="controls" aria-label="Story controls">
+        <button id="prev-btn" type="button" class="ctrl-btn ctrl-btn--icon" title="Previous memory" aria-label="Previous memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button id="play-btn" type="button" class="ctrl-btn" title="Pause or play">
+          <svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14M16 5v14" />
+          </svg>
+          <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M7 5l12 7-12 7V5Z" />
+          </svg>
+          <span id="play-label">Pause</span>
+        </button>
+
+        <button id="mode-btn" type="button" class="ctrl-btn" title="Switch between dotted portrait and photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="6" cy="6" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="mode-label">Dots</span>
+        </button>
+
+        <button id="next-btn" type="button" class="ctrl-btn ctrl-btn--icon" title="Next memory" aria-label="Next memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <button id="story-start-btn" type="button" class="ctrl-btn ctrl-btn--muted" title="Back to start">
+          <span>Start</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Screen 4: Ending 2026 Couple Finale & Memory Wall -->
+    <section id="finale-screen" class="screen screen--scroll" aria-label="Ending 2026 finale" aria-hidden="true">
+      <div class="finale-wrap">
+        <p id="finale-eyebrow" class="eyebrow">26 · 08 · 2026 · always us</p>
+        <h2 id="finale-title" class="finale-title">2026 → 2027</h2>
+        <p id="finale-message" class="finale-message"></p>
+        <p id="finale-signoff" class="finale-signoff"></p>
+
+        <div id="memory-grid" class="memory-grid" aria-label="All 14 memories"></div>
+
+        <div class="finale-actions">
+          <button id="replay-all-btn" type="button" class="btn btn--yes btn--compact">Replay our year</button>
+          <button id="finale-start-btn" type="button" class="btn btn--ghost btn--compact">Back to start</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="memories.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
